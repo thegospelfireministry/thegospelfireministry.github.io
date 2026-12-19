@@ -1,671 +1,177 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Gospel Fire Ministry</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
+<meta name="theme-color" content="#101a35">
+<title>THE GOSPEL FIRE | Daily Bible Quiz</title>
 <style>
+:root{--navy:#101a35;--navy2:#17284a;--gold:#f3ca75;--cream:#fff8e9;--ink:#18233b;--muted:#68738a;--line:#e8e4da;--green:#1e7656}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f5f4;color:#24332c}
-header{background:#174c3a;color:white;padding:20px}
-header h2{margin:0}
-header p{margin:8px 0 0;color:#d5e9df}
-main{max-width:1100px;margin:auto;padding:18px}
-button{border:0;padding:12px 16px;border-radius:8px;cursor:pointer;background:#e5eee9;color:#174c3a;margin:4px}
-button.primary{background:#176448;color:white}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd8d1;border-radius:7px;font:inherit}
-textarea{min-height:85px}
-form{max-width:650px}
-.panel{display:none}
-.panel.active{display:block}
-nav{display:flex;gap:5px;overflow-x:auto;background:white;padding:10px}
-nav button{white-space:nowrap}
-nav button.active{background:#176448;color:white}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card,.section{background:white;padding:17px;border-radius:12px;margin-bottom:15px}
-.card strong{display:block;font-size:27px;margin-top:10px}
-.item{padding:12px;border-bottom:1px solid #e5eae7;overflow-wrap:anywhere}
-.item small{color:#66766d}
-.media-preview{display:block;max-width:100%;max-height:240px;margin:10px 0;border-radius:9px}
-.media-warning{background:#fff4df;padding:12px;border-radius:8px;max-width:650px}
-#loginBox{max-width:420px;margin:35px auto;background:white;padding:24px;border-radius:14px}
-#app{display:none}
-#message{white-space:pre-wrap;overflow-wrap:anywhere}
-.logout{background:#8b302b;color:white}
-@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}}
+body{margin:0;background:#f3f5f8;color:var(--ink);font-family:Arial,"Noto Sans Telugu",sans-serif}
+header{background:radial-gradient(circle at 50% -30%,#39517d 0,#17284a 42%,#0b1328 100%);color:white;padding:28px 18px 24px;text-align:center}
+.brand{font-size:clamp(22px,5vw,34px);font-weight:900;letter-spacing:1.5px;color:var(--gold);margin:0}
+.tag{margin:8px 0 0;color:#e7eaf2;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+.hero,.quiz-card,.result-card,.story-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #18233b0c;margin-bottom:16px;overflow:hidden}
+.hero-art{min-height:170px;background:linear-gradient(0deg,#101a35dd,#101a3522),url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1400&q=85') center/cover;display:flex;align-items:end;padding:22px;color:white}
+.hero-art h1{font-size:clamp(25px,6vw,38px);margin:0 0 6px;color:#ffe1a0}
+.hero-copy{padding:18px 20px}
+.eyebrow{color:#9a6d1d;font-weight:800;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.hero-copy p{line-height:1.7;margin:8px 0;color:#4d5870}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{background:#f8f1e2;color:#73521a;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700}
+.quiz-card{padding:20px}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:13px;font-weight:700}
+.progress{height:8px;background:#edf0f4;border-radius:99px;margin:13px 0 20px;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#b88b3b,#f3ca75);width:0;transition:width .25s}
+.question{font-size:clamp(19px,4vw,24px);line-height:1.55;margin:0 0 18px}
+.options{display:grid;gap:10px}
+.option{width:100%;text-align:left;border:1.5px solid #e1e5eb;background:#fff;border-radius:12px;padding:14px 15px;font-size:16px;color:var(--ink);cursor:pointer;line-height:1.5}
+.option:hover{border-color:#c69a4b;background:#fffaf0}
+.option.selected{border-color:#b48637;background:#fff6e4;box-shadow:0 0 0 2px #e8c98755}
+.option:disabled{cursor:default}
+.actions{display:flex;gap:10px;margin-top:20px}
+button.primary,button.secondary{border:0;border-radius:11px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer}
+.primary{background:var(--navy2);color:white;flex:1}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#eef1f5;color:#34415a}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+.hidden{display:none!important}
+.result-card{padding:22px}
+.score{font-size:44px;font-weight:900;color:#986b22;margin:4px 0}
+.answer{border-top:1px solid var(--line);padding:14px 0}
+.answer h3{font-size:16px;line-height:1.5;margin:0 0 7px}
+.correct{color:#18704e;font-weight:800}
+.explain{color:#556176;line-height:1.65;font-size:14px;margin:7px 0 0}
+.story-card{padding:20px}
+.story-card h2{margin:7px 0 12px;font-size:22px}
+.story-card p{line-height:1.8;color:#45516a;margin:9px 0}
+.verse{background:#fff7e7;border-left:4px solid #c4933d;padding:13px 15px;border-radius:8px;line-height:1.7;margin:14px 0}
+.book-note{background:#eef3fa;border-radius:12px;padding:14px 15px;line-height:1.7;margin-top:14px;color:#394862}
+.footer{text-align:center;color:#7a8495;font-size:12px;padding:16px}
+.footer a{color:#64728a}
+@media(min-width:600px){main{padding-top:24px}.quiz-card{padding:26px}.hero-copy{padding:22px 25px}}
 </style>
 </head>
 <body>
-
 <header>
-<h2>🙏 The Gospel Fire Ministry</h2>
-<p>Faith • Prayer • Fellowship • Service</p>
+  <p class="brand">✦ THE GOSPEL FIRE ✦</p>
+  <p class="tag">Faith • Prayer • Fellowship • Service</p>
 </header>
-
-<div id="loginBox">
-<h2>Admin Login</h2>
-<p>Welcome to your Ministry Dashboard</p>
-<form id="loginForm">
-<label>Email</label>
-<input id="email" type="email" required>
-<label>Password</label>
-<input id="password" type="password" required>
-<button class="primary" type="submit">Login</button>
-</form>
-<p id="message"></p>
-</div>
-
-<div id="app">
-<nav>
-<button class="active" onclick="show('home',this)">Dashboard</button>
-<button onclick="show('members',this)">Members</button>
-<button onclick="show('devotion',this)">Devotion</button>
-<button onclick="show('prayer',this)">Prayer</button>
-<button onclick="show('attendance',this)">Attendance</button>
-<button onclick="show('quiz',this)">Bible Quiz</button>
-<button onclick="show('news',this)">Announcements</button>
-<button onclick="show('media',this)">Media Gallery</button>
-<button class="logout" onclick="logout()">Logout</button>
-</nav>
-
 <main>
-<section id="home" class="panel active">
-<h2>Welcome, Ministry Admin! 🙏</h2>
-<div class="cards">
-<div class="card">Members<strong id="memberCount">0</strong></div>
-<div class="card">Prayer Requests<strong id="prayerCount">0</strong></div>
-<div class="card">Attendance Records<strong id="meetingCount">0</strong></div>
-<div class="card">Announcements<strong id="newsCount">0</strong></div>
-</div>
-<div class="section">
-<h3>Our Mission</h3>
-<p>Growing in Christ and sharing His love every day.</p>
-<p>Your records are stored in the Ministry Cloud Database.</p>
-</div>
-</section>
+  <section class="hero">
+    <div class="hero-art"><div><div class="eyebrow" style="color:#ffe1a0">A DAILY JOURNEY IN GOD'S WORD</div><h1>DAILY BIBLE QUIZ</h1><div>చదువుదాం • ఆలోచిద్దాం • వాక్యంలో ఎదుగుదాం</div></div></div>
+    <div class="hero-copy">
+      <div class="eyebrow">DAY 01 · GENESIS CHAPTER 1</div>
+      <p>ప్రతి రోజు 5 ప్రశ్నలు. మీ సమాధానాలను ఎంచుకోండి. చివరి స్క్రీన్‌లో మీ స్కోర్, సరైన సమాధానాలు, వాక్య సూచనలు మరియు ఆత్మీయ పాఠం కనిపిస్తాయి.</p>
+      <div class="meta"><span class="pill">5 Questions</span><span class="pill">One question per screen</span><span class="pill">Answers at the end</span></div>
+    </div>
+  </section>
 
-<section id="members" class="panel">
-<h2>Member Management</h2>
-<form id="memberForm">
-<label>Member Name*</label>
-<input id="memberName" type="text" required placeholder="Enter member name / సభ్యుని పేరు">
-<label for="countryCode">Country Code</label>
-<select id="countryCode" name="country_code" required>
-  <option value="+91" selected>India (+91)</option>
-  <option value="+93">Afghanistan (+93)</option>
-  <option value="+355">Albania (+355)</option>
-  <option value="+213">Algeria (+213)</option>
-  <option value="+376">Andorra (+376)</option>
-  <option value="+244">Angola (+244)</option>
-  <option value="+54">Argentina (+54)</option>
-  <option value="+374">Armenia (+374)</option>
-  <option value="+61">Australia (+61)</option>
-  <option value="+43">Austria (+43)</option>
-  <option value="+994">Azerbaijan (+994)</option>
-  <option value="+880">Bangladesh (+880)</option>
-  <option value="+32">Belgium (+32)</option>
-  <option value="+975">Bhutan (+975)</option>
-  <option value="+55">Brazil (+55)</option>
-  <option value="+1">Canada (+1)</option>
-  <option value="+86">China (+86)</option>
-  <option value="+57">Colombia (+57)</option>
-  <option value="+45">Denmark (+45)</option>
-  <option value="+20">Egypt (+20)</option>
-  <option value="+358">Finland (+358)</option>
-  <option value="+33">France (+33)</option>
-  <option value="+49">Germany (+49)</option>
-  <option value="+30">Greece (+30)</option>
-  <option value="+852">Hong Kong (+852)</option>
-  <option value="+36">Hungary (+36)</option>
-  <option value="+62">Indonesia (+62)</option>
-  <option value="+98">Iran (+98)</option>
-  <option value="+964">Iraq (+964)</option>
-  <option value="+353">Ireland (+353)</option>
-  <option value="+972">Israel (+972)</option>
-  <option value="+39">Italy (+39)</option>
-  <option value="+81">Japan (+81)</option>
-  <option value="+254">Kenya (+254)</option>
-  <option value="+965">Kuwait (+965)</option>
-  <option value="+60">Malaysia (+60)</option>
-  <option value="+52">Mexico (+52)</option>
-  <option value="+977">Nepal (+977)</option>
-  <option value="+31">Netherlands (+31)</option>
-  <option value="+64">New Zealand (+64)</option>
-  <option value="+234">Nigeria (+234)</option>
-  <option value="+47">Norway (+47)</option>
-  <option value="+92">Pakistan (+92)</option>
-  <option value="+63">Philippines (+63)</option>
-  <option value="+48">Poland (+48)</option>
-  <option value="+351">Portugal (+351)</option>
-  <option value="+974">Qatar (+974)</option>
-  <option value="+7">Russia (+7)</option>
-  <option value="+966">Saudi Arabia (+966)</option>
-  <option value="+65">Singapore (+65)</option>
-  <option value="+27">South Africa (+27)</option>
-  <option value="+82">South Korea (+82)</option>
-  <option value="+34">Spain (+34)</option>
-  <option value="+94">Sri Lanka (+94)</option>
-  <option value="+46">Sweden (+46)</option>
-  <option value="+41">Switzerland (+41)</option>
-  <option value="+66">Thailand (+66)</option>
-  <option value="+90">Turkey (+90)</option>
-  <option value="+971">UAE (+971)</option>
-  <option value="+44">United Kingdom (+44)</option>
-  <option value="+1">United States (+1)</option>
-  <option value="+84">Vietnam (+84)</option>
-</select>
+  <section class="quiz-card" id="quiz">
+    <div class="topline"><span id="questionCounter">QUESTION 1 OF 5</span><span id="chapterLabel">GENESIS 1</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <h2 class="question" id="questionText"></h2>
+    <div class="options" id="options"></div>
+    <p class="note" id="selectionHint">ఒక సమాధానాన్ని ఎంచుకుని Next నొక్కండి.</p>
+    <div class="actions">
+      <button class="secondary" id="backBtn" type="button">Back</button>
+      <button class="primary" id="nextBtn" type="button" disabled>Next →</button>
+    </div>
+  </section>
 
-<label for="mobile">Mobile Number:*</label>
-<input type="tel" id="mobile" name="mobile" placeholder="Enter mobile number" maxlength="10" minlength="10" required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+  <section class="result-card hidden" id="results">
+    <div class="eyebrow">YOUR DAILY RESULT</div>
+    <h2>మీ క్విజ్ ఫలితం</h2>
+    <div class="score" id="scoreText">0 / 5</div>
+    <p id="scoreMessage"></p>
+    <h3>సరైన సమాధానాలు & వివరణలు</h3>
+    <div id="answerReview"></div>
+    <div class="actions"><button class="primary" id="storyBtn" type="button">ఆత్మీయ పాఠం చూడండి ↓</button></div>
+  </section>
 
-<button class="primary">Add Member</button>
-</form>
-<div class="section"><h3>Members List</h3><div id="memberList"></div></div>
-</section>
-
-<section id="devotion" class="panel">
-<h2>Daily Devotion</h2>
-<form id="devotionForm">
-<label>Date</label><input type="date" id="devDate" required>
-<label>Bible Verse</label><input id="devVerse" required>
-<label>Telugu Devotion</label><textarea id="devTelugu"></textarea>
-<label>English Devotion</label><textarea id="devEnglish"></textarea>
-<label>Prayer</label><textarea id="devPrayer"></textarea>
-<button class="primary">Save Devotion</button>
-</form>
-<div class="section"><h3>Saved Devotions</h3><div id="devotionList"></div></div>
-</section>
-
-<section id="prayer" class="panel">
-<h2>Prayer Requests 🙏</h2>
-<form id="prayerForm">
-<label>Member Name</label><input id="prayerName" required>
-<label>Prayer Request</label><textarea id="prayerText" required></textarea>
-<label>Privacy</label>
-<select id="prayerPrivacy">
-<option>Prayer Team Only</option>
-<option>Share with Group (with permission)</option>
-</select>
-<button class="primary">Save Prayer Request</button>
-</form>
-<div class="section"><h3>Prayer List</h3><div id="prayerList"></div></div>
-</section>
-
-<section id="attendance" class="panel">
-<h2>Meeting Attendance</h2>
-<form id="attendanceForm">
-<label>Meeting Name</label><input id="meetingName" required>
-<label>Meeting Date</label><input type="date" id="meetingDate" required>
-<label>Member Name</label><input id="attendanceName" required>
-<label>Status</label>
-<select id="attendanceStatus">
-<option>Present</option>
-<option>Absent</option>
-<option>Unable to Attend</option>
-</select>
-<button class="primary">Record Attendance</button>
-</form>
-<div class="section"><h3>Attendance Records</h3><div id="attendanceList"></div></div>
-</section>
-
-<section id="quiz" class="panel">
-<h2>Bible Quiz</h2>
-<form id="quizForm">
-<label>Question</label><textarea id="question" required></textarea>
-<label>Correct Answer</label><input id="answer" required>
-<label>Bible Reference</label><input id="reference">
-<button class="primary">Save Question</button>
-</form>
-<div class="section"><h3>Quiz Questions</h3><div id="quizList"></div></div>
-</section>
-
-
-<section id="media" class="panel">
-<h2>Media Gallery 📷</h2>
-<p>Upload ministry photos and videos. Uploaded files are publicly accessible because this Storage bucket is public. Do not upload private or confidential content.</p>
-<div class="media-warning">Maximum upload size: 500 MB per photo and 1 GB per video. Large files use resumable uploads. Your Supabase plan and Storage settings must allow these sizes.</div>
-<form id="mediaForm">
-<label>Media Title*</label><input id="mediaTitle" maxlength="120" required>
-<label>Description</label><textarea id="mediaDescription"></textarea>
-<label>Select Photo or Video*</label>
-<input id="mediaFile" type="file" accept="image/*,video/*" required>
-<button class="primary" type="submit">Upload Media</button>
-</form>
-<p id="mediaMessage" role="status"></p>
-<div class="section"><h3>Uploaded Media</h3><div id="mediaList"></div></div>
-</section>
-
-<section id="news" class="panel">
-<h2>Ministry Announcements 📢</h2>
-<form id="newsForm">
-<label>Announcement Title</label><input id="newsTitle" required>
-<label>Message</label><textarea id="newsMessage" required></textarea>
-<button class="primary">Publish Announcement</button>
-</form>
-<div class="section"><h3>Announcements</h3><div id="newsList"></div></div>
-</section>
+  <section class="story-card hidden" id="story">
+    <div class="eyebrow">BIBLE STORY & LIFE LESSON</div>
+    <h2>సృష్టి కథ: దేవుని వాక్యానికి శక్తి ఉంది</h2>
+    <p>ఆదికాండము మొదటి అధ్యాయంలో భూమి నిరాకారంగా, శూన్యంగా ఉన్నప్పుడు దేవుడు తన వాక్యంతో సృష్టిని ప్రారంభించాడు. “వెలుగు కలుగును గాక” అని దేవుడు పలికినప్పుడు వెలుగు కలిగింది. దేవుడు ఆకాశాన్ని, సముద్రాన్ని, భూమిని, వృక్షాలను, సూర్యచంద్ర నక్షత్రాలను, జలచరాలను, పక్షులను, భూమిమీద జీవరాశులను సృష్టించాడు. ఆరవ దినమున తన స్వరూపంలో మనుష్యులను సృష్టించి, తన సృష్టిని చూసి అది మంచిదని ప్రకటించాడు.</p>
+    <div class="verse"><strong>ముఖ్య వాక్యం — ఆదికాండము 1:3</strong><br>“వెలుగు కలుగును గాక అని దేవుడు పలుకగా వెలుగు కలిగెను.”</div>
+    <h3>ఈ కథ నుండి మనం నేర్చుకోవాల్సిన పాఠాలు</h3>
+    <p>1. దేవుని వాక్యానికి సృష్టించే శక్తి ఉంది; కాబట్టి ఆయన వాక్యాన్ని విశ్వసించాలి.</p>
+    <p>2. మన జీవితం దేవుని సృష్టి; ప్రతి మనిషికి విలువ, గౌరవం ఉన్నాయి.</p>
+    <p>3. దేవుడు అప్పగించిన సృష్టిని బాధ్యతతో సంరక్షించాలి.</p>
+    <div class="book-note"><strong>క్రైస్తవ పుస్తక అనుసంధానం — The Pilgrim’s Progress, John Bunyan</strong><br>ఈ ప్రసిద్ధ క్రైస్తవ రూపక కథలో క్రిస్టియన్ అనే ప్రయాణికుడు తన గమ్యాన్ని చేరేందుకు విశ్వాసంతో ముందుకు సాగుతాడు. సృష్టి కథ మనకు దేవుని శక్తిని గుర్తుచేస్తే, ఈ పుస్తకం విశ్వాస ప్రయాణంలో దేవునిపై ఆధారపడుతూ ముందుకు సాగాలని గుర్తుచేస్తుంది. ఇది పుస్తకంలోని భావానికి సంక్షిప్త వివరణ మాత్రమే; బైబిల్ వచనం కాదు.</div>
+    <p><strong>ఈ రోజు ఆచరణ:</strong> దేవుడు సృష్టించిన ఒక విషయానికి కృతజ్ఞతలు చెప్పండి. ఈ రోజు మీ మాటలతో మరొకరిని ప్రోత్సహించండి.</p>
+    <div class="actions"><button class="primary" id="retryBtn" type="button">మళ్లీ Quiz ఆడండి</button></div>
+  </section>
+  <div class="footer">THE GOSPEL FIRE · Daily Bible Learning<br><a href="admin.html">Admin Login</a></div>
 </main>
-</div>
-
 <script>
-// Replace these two values with your Supabase details.
-const SUPABASE_URL = "https://thngutiopftiuamewlul.supabase.co";
-const SUPABASE_KEY = "sb_publishable__ibRVpxs45L_jqXRSXzayg_YEpLUjlR";
-
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const tables = [
-  "members","devotions","prayer_requests",
-  "attendance","quizzes","announcements","media"
+const questions = [
+ {q:"ఆకాశమును భూమిని సృష్టించినది ఎవరు?",opts:["నోవహు","ఆదాము","దేవుడు","మోషే"],a:2,ref:"ఆదికాండము 1:1",why:"బైబిల్ మొదటి వచనం ఆకాశమును భూమిని దేవుడే సృష్టించాడని ప్రకటిస్తుంది."},
+ {q:"“దేవుడు మొదటి దినమున వెలుగును సృష్టించాడు.”",opts:["సత్యం","అసత్యం"],a:0,ref:"ఆదికాండము 1:3–5",why:"దేవుడు వెలుగును కలుగజేసి, వెలుగును చీకటినుండి వేరు చేశాడు. వాటికి పగలు, రాత్రి అని పేర్లు పెట్టాడు."},
+ {q:"ఎండిన నేలకు దేవుడు ఏ పేరు పెట్టాడు?",opts:["సముద్రం","భూమి","ఏదెను","ఆకాశం"],a:1,ref:"ఆదికాండము 1:9–10",why:"నీళ్లు ఒకచోటికి కూడినప్పుడు ఎండిన నేల కనిపించింది; దేవుడు దానికి భూమి అని పేరు పెట్టాడు."},
+ {q:"ఐదవ దినమున దేవుడు దేనిని సృష్టించాడు? సరైనవన్నీ ఎంచుకోండి.",opts:["సముద్ర జీవులు","భూమిమీద జంతువులు","ఆకాశ పక్షులు","సూర్యుడు మరియు చంద్రుడు"],a:[0,2],multi:true,ref:"ఆదికాండము 1:20–23",why:"ఐదవ దినమున నీటిలో జీవించే ప్రాణులను, ఆకాశములో ఎగిరే పక్షులను సృష్టించాడు. సూర్యచంద్రులు నాల్గవ దినమున సృష్టించబడ్డారు; భూమి జంతువులు ఆరవ దినమున."},
+ {q:"“దేవుడు మనుష్యులను ఐదవ దినమున సృష్టించాడు.”",opts:["సత్యం","అసత్యం"],a:1,ref:"ఆదికాండము 1:26–31",why:"దేవుడు మనుష్యులను ఆరవ దినమున తన స్వరూపంలో సృష్టించాడు."}
 ];
-
-const db = {};
-
-function show(id,btn){
-  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  btn.classList.add("active");
-}
-
-function safe(value){
-  const el=document.createElement("div");
-  el.textContent=value??"";
-  return el.innerHTML;
-}
-
-function renderList(id,items,fields){
-  const el=document.getElementById(id);
-  if(!items || !items.length){
-    el.textContent="No records yet.";
-    return;
-  }
-
-  el.innerHTML=items.map(item=>
-    '<div class="item">'+
-    fields.map(field=>'<div>'+safe(item[field])+'</div>').join("")+
-    '<small>'+safe(item.created_at)+'</small></div>'
-  ).join("");
-}
-
-function render(){
-  document.getElementById("memberCount").textContent=db.members.length;
-  document.getElementById("prayerCount").textContent=db.prayer_requests.length;
-  document.getElementById("meetingCount").textContent=db.attendance.length;
-  document.getElementById("newsCount").textContent=db.announcements.length;
-
-  renderList("memberList",db.members,["name","phone"]);
-  renderList("devotionList",db.devotions,["devotion_date","verse","telugu","english","prayer"]);
-  renderPrayerList();
-  renderList("attendanceList",db.attendance,["meeting_name","meeting_date","member_name","status"]);
-  renderList("quizList",db.quizzes,["question","answer","reference"]);
-  renderList("newsList",db.announcements,["title","message"]);
-  renderMediaList();
-}
-
-
-async function renderPrayerList(){
-  const el=document.getElementById("prayerList");
-  el.replaceChildren();
-  const items=db.prayer_requests||[];
-  if(!items.length){el.textContent="No prayer requests yet.";return;}
-  for(const item of items){
-    const card=document.createElement("article");
-    card.className="item";
-    const heading=document.createElement("strong");
-    heading.textContent=item.member_name||"Prayer request";
-    card.appendChild(heading);
-    const request=document.createElement("p");
-    request.textContent=item.request||"Voice prayer request";
-    card.appendChild(request);
-    const details=document.createElement("small");
-    details.textContent=[item.privacy,item.status,item.created_at].filter(Boolean).join(" • ");
-    card.appendChild(details);
-    if(item.audio_path){
-      const label=document.createElement("p");
-      label.textContent="🎙️ Voice prayer recording";
-      card.appendChild(label);
-      const {data,error}=await client.storage.from("prayer-audio").createSignedUrl(item.audio_path,3600);
-      if(!error && data && data.signedUrl){
-        const audio=document.createElement("audio");
-        audio.controls=true;
-        audio.preload="none";
-        audio.src=data.signedUrl;
-        audio.style.width="100%";
-        card.appendChild(audio);
-      }else{
-        const unavailable=document.createElement("small");
-        unavailable.textContent="Recording could not be loaded: "+(error?.message||"Please refresh and try again.");
-        card.appendChild(unavailable);
-      }
-    }
-    el.appendChild(card);
-  }
-}
-
-
-function renderMediaList(){
-  const el=document.getElementById("mediaList");
-  el.replaceChildren();
-  const items=db.media||[];
-  if(!items.length){
-    el.textContent="No media uploaded yet.";
-    return;
-  }
-  items.forEach(item=>{
-    const card=document.createElement("article");
-    card.className="item";
-    const title=document.createElement("h3");
-    title.textContent=item.title||"Untitled media";
-    card.appendChild(title);
-
-    const url=client.storage.from("ministry-media").getPublicUrl(item.file_path).data.publicUrl;
-    const preview=item.media_type==="image"
-      ? document.createElement("img")
-      : document.createElement("video");
-    preview.className="media-preview";
-    preview.src=url;
-    preview.alt=item.title||"Ministry media";
-    if(item.media_type==="video") preview.controls=true;
-    card.appendChild(preview);
-
-    if(item.description){
-      const desc=document.createElement("p");
-      desc.textContent=item.description;
-      card.appendChild(desc);
-    }
-    const status=document.createElement("small");
-    status.textContent="Type: "+item.media_type+" • Uploaded: "+(item.created_at||"");
-    card.appendChild(status);
-
-    const open=document.createElement("p");
-    const link=document.createElement("a");
-    link.href=url;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent="Open original file";
-    open.appendChild(link);
-    card.appendChild(open);
-
-    const remove=document.createElement("button");
-    remove.type="button";
-    remove.textContent="Delete media";
-    remove.addEventListener("click",()=>deleteMedia(item));
-    card.appendChild(remove);
-    el.appendChild(card);
+let current=0;
+let answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+function renderQuestion(){
+ const item=questions[current];
+ $("questionCounter").textContent=`QUESTION ${current+1} OF ${questions.length}`;
+ $("progressBar").style.width=`${(current+1)/questions.length*100}%`;
+ $("questionText").textContent=item.q;
+ $("options").replaceChildren();
+ item.opts.forEach((label,index)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="option";
+  const chosen=item.multi?(answers[current]||[]).includes(index):answers[current]===index;
+  b.classList.toggle("selected",chosen);
+  b.textContent=String.fromCharCode(65+index)+". "+label;
+  b.setAttribute("aria-pressed",chosen?"true":"false");
+  b.addEventListener("click",()=>{
+   if(item.multi){
+    const selected=answers[current]||[];
+    answers[current]=selected.includes(index)?selected.filter(x=>x!==index):[...selected,index];
+   }else answers[current]=index;
+   renderQuestion();
   });
+  $("options").appendChild(b);
+ });
+ $("selectionHint").textContent=item.multi?"సరైన సమాధానాలన్నింటినీ ఎంచుకోండి.":"ఒక సమాధానాన్ని ఎంచుకుని Next నొక్కండి.";
+ $("backBtn").disabled=current===0;
+ $("nextBtn").disabled=answers[current]===null||(Array.isArray(answers[current])&&answers[current].length===0);
+ $("nextBtn").textContent=current===questions.length-1?"ఫలితాలు చూడండి":"Next →";
 }
-
-document.getElementById("mediaForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const message=document.getElementById("mediaMessage");
-  const fileInput=document.getElementById("mediaFile");
-  const file=fileInput.files[0];
-  if(!file){
-    message.textContent="Please choose a photo or video.";
-    return;
-  }
-
-  const isImage=file.type.startsWith("image/");
-  const isVideo=file.type.startsWith("video/");
-  if(!isImage && !isVideo){
-    message.textContent="Please select a valid image or video file.";
-    return;
-  }
-  const maxBytes=isVideo ? 1024*1024*1024 : 500*1024*1024;
-  if(file.size>maxBytes){
-    message.textContent=isVideo
-      ? "This video is larger than 1 GB. Please choose a smaller video."
-      : "This image is larger than 500 MB. Please choose a smaller image.";
-    return;
-  }
-  if(typeof tus==="undefined" || !tus.Upload){
-    message.textContent="The resumable upload library did not load. Refresh the page and try again.";
-    return;
-  }
-
-  const safeName=file.name.normalize("NFKD")
-    .replace(/[^a-zA-Z0-9._-]/g,"-").replace(/-+/g,"-");
-  const folder=isVideo ? "videos" : "photos";
-  const path=folder+"/"+Date.now()+"-"+safeName;
-
-  message.textContent="Preparing secure resumable upload...";
-  const {data:sessionData,error:sessionError}=await client.auth.getSession();
-  const session=sessionData && sessionData.session;
-  if(sessionError || !session){
-    message.textContent="Your admin session has expired. Please log in again.";
-    return;
-  }
-
-  const projectId="thngutiopftiuamewlul";
-  const endpoint="https://"+projectId+".storage.supabase.co/storage/v1/upload/resumable";
-
-  try{
-    await new Promise((resolve,reject)=>{
-      const upload=new tus.Upload(file,{
-        endpoint:endpoint,
-        retryDelays:[0,3000,5000,10000,20000],
-        headers:{
-          authorization:"Bearer "+session.access_token,
-          apikey:SUPABASE_KEY,
-          "x-upsert":"false"
-        },
-        uploadDataDuringCreation:true,
-        removeFingerprintOnSuccess:true,
-        chunkSize:6*1024*1024,
-        metadata:{
-          bucketName:"ministry-media",
-          objectName:path,
-          contentType:file.type,
-          cacheControl:"3600",
-          metadata:JSON.stringify({source:"the-gospel-fire-admin"})
-        },
-        onError:error=>reject(error),
-        onProgress:(bytesUploaded,bytesTotal)=>{
-          const percent=((bytesUploaded/bytesTotal)*100).toFixed(1);
-          const uploaded=(bytesUploaded/1024/1024).toFixed(1);
-          const total=(bytesTotal/1024/1024).toFixed(1);
-          message.textContent="Uploading: "+percent+"% ("+uploaded+" MB of "+total+" MB). Please keep this page open.";
-        },
-        onSuccess:()=>resolve()
-      });
-      upload.findPreviousUploads().then(previousUploads=>{
-        if(previousUploads.length) upload.resumeFromPreviousUpload(previousUploads[0]);
-        upload.start();
-      }).catch(reject);
-    });
-  }catch(uploadError){
-    message.textContent="Upload failed: "+(uploadError.message||String(uploadError));
-    return;
-  }
-
-  message.textContent="Upload complete. Saving media details...";
-  const {error:insertError}=await client.from("media").insert({
-    title:document.getElementById("mediaTitle").value.trim(),
-    description:document.getElementById("mediaDescription").value.trim(),
-    file_path:path,
-    media_type:isImage ? "image" : "video",
-    is_published:true
-  });
-
-  if(insertError){
-    await client.storage.from("ministry-media").remove([path]);
-    message.textContent="Could not save media details: "+insertError.message;
-    return;
-  }
-
-  document.getElementById("mediaForm").reset();
-  const ok=await loadAll();
-  message.textContent=ok ? "Media uploaded successfully!" : "Media uploaded, but the dashboard could not refresh. Please reload.";
-});
-
-async function deleteMedia(item){
-  if(!confirm("Delete this media file permanently?")) return;
-  const message=document.getElementById("mediaMessage");
-  message.textContent="Deleting media...";
-  const {error:storageError}=await client.storage
-    .from("ministry-media").remove([item.file_path]);
-  if(storageError){
-    message.textContent="Could not delete the file: "+storageError.message;
-    return;
-  }
-  const {error:rowError}=await client.from("media").delete().eq("id",item.id);
-  if(rowError){
-    message.textContent="File removed, but its database record could not be deleted: "+rowError.message;
-    return;
-  }
-  const ok=await loadAll();
-  message.textContent=ok ? "Media deleted." : "Media deleted, but the dashboard could not refresh.";
+function isCorrect(q,answer){
+ if(q.multi){return Array.isArray(answer)&&answer.length===q.a.length&&q.a.every(x=>answer.includes(x));}
+ return answer===q.a;
 }
-
-
-async function loadAll(){
-  document.getElementById("message").textContent="Loading cloud data...";
-
-  for(const table of tables){
-    const {data,error}=await client
-      .from(table)
-      .select("*")
-      .order("created_at",{ascending:false});
-
-    if(error){
-      document.getElementById("message").textContent=
-        "Database error ("+table+"): "+error.message;
-      return false;
-    }
-    db[table]=data||[];
-  }
-
-  render();
-  document.getElementById("message").textContent="";
-  return true;
+function showResults(){
+ $("quiz").classList.add("hidden");
+ $("results").classList.remove("hidden");
+ const score=questions.reduce((n,q,i)=>n+(isCorrect(q,answers[i])?1:0),0);
+ $("scoreText").textContent=`${score} / ${questions.length}`;
+ $("scoreMessage").textContent=score===5?"అద్భుతం! అన్ని సమాధానాలు సరైనవి. దేవుని వాక్యంలో ఇంకా ఎదగండి.":score>=3?"చాలా బాగా ప్రయత్నించారు! వివరణలను చదివి మరింత నేర్చుకోండి.":"మంచి ప్రయత్నం! సమాధానాల వివరణలు చదివి మళ్లీ ప్రయత్నించండి.";
+ $("answerReview").replaceChildren();
+ questions.forEach((q,i)=>{
+  const wrap=document.createElement("div");wrap.className="answer";
+  const h=document.createElement("h3");h.textContent=`${i+1}. ${q.q}`;wrap.appendChild(h);
+  const correct=Array.isArray(q.a)?q.a:q.a;
+  const ans=document.createElement("p");ans.className="correct";
+  ans.textContent="సరైన సమాధానం: "+(Array.isArray(correct)?correct.map(x=>q.opts[x]).join(", "):q.opts[correct]);
+  wrap.appendChild(ans);
+  const ref=document.createElement("p");ref.className="explain";ref.textContent="బైబిల్ సూచన: "+q.ref+" — "+q.why;wrap.appendChild(ref);
+  const status=document.createElement("p");status.className="explain";status.textContent=isCorrect(q,answers[i])?"మీ సమాధానం: సరైనది ✓":"మీ సమాధానం: "+(answers[i]===null?"ఎంచుకోలేదు":(Array.isArray(answers[i])?answers[i].map(x=>q.opts[x]).join(", "):q.opts[answers[i]]));wrap.appendChild(status);
+  $("answerReview").appendChild(wrap);
+ });
 }
-
-document.getElementById("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const message=document.getElementById("message");
-  message.textContent="Signing in...";
-
-  const email=document.getElementById("email").value;
-  const password=document.getElementById("password").value;
-
-  const {error}=await client.auth.signInWithPassword({email,password});
-
-  if(error){
-    message.textContent="Login failed: "+error.message;
-    return;
-  }
-
-  const {data:isAdmin,error:roleError}=await client.rpc("is_admin");
-  if(roleError || isAdmin !== true){
-    await client.auth.signOut();
-    message.textContent="This account does not have Ministry Admin access. Please contact the project owner.";
-    return;
-  }
-
-  const ok=await loadAll();
-  if(ok){
-    document.getElementById("loginBox").style.display="none";
-    document.getElementById("app").style.display="block";
-  }
-});
-
-async function logout(){
-  await client.auth.signOut();
-  document.getElementById("app").style.display="none";
-  document.getElementById("loginBox").style.display="block";
-  document.getElementById("password").value="";
-  document.getElementById("message").textContent="Logged out.";
-}
-
-async function addRecord(table,formId,payload){
-  const message=document.getElementById("message");
-  message.textContent="Saving to cloud...";
-
-  const {error}=await client.from(table).insert(payload);
-
-  if(error){
-    message.textContent="Save error: "+error.message;
-    return;
-  }
-
-  document.getElementById(formId).reset();
-  const ok=await loadAll();
-  if(ok) message.textContent="Saved successfully!";
-}
-
-function bindForm(id,table,makePayload){
-  document.getElementById(id).addEventListener("submit",async e=>{
-    e.preventDefault();
-    const payload=makePayload();
-    await addRecord(table,id,payload);
-  });
-}
-
-bindForm("memberForm","members",()=>({
-  name:document.getElementById("memberName").value.trim(),
-  phone:document.getElementById("mobile").value.trim()
-    ? document.getElementById("countryCode").value + document.getElementById("mobile").value.trim()
-    : null
-}));
-
-bindForm("devotionForm","devotions",()=>({
-  devotion_date:document.getElementById("devDate").value,
-  verse:document.getElementById("devVerse").value.trim(),
-  telugu:document.getElementById("devTelugu").value.trim(),
-  english:document.getElementById("devEnglish").value.trim(),
-  prayer:document.getElementById("devPrayer").value.trim()
-}));
-
-bindForm("prayerForm","prayer_requests",()=>({
-  member_name:document.getElementById("prayerName").value.trim(),
-  request:document.getElementById("prayerText").value.trim(),
-  privacy:document.getElementById("prayerPrivacy").value,
-  status:"New"
-}));
-
-bindForm("attendanceForm","attendance",()=>({
-  meeting_name:document.getElementById("meetingName").value.trim(),
-  meeting_date:document.getElementById("meetingDate").value,
-  member_name:document.getElementById("attendanceName").value.trim(),
-  status:document.getElementById("attendanceStatus").value
-}));
-
-bindForm("quizForm","quizzes",()=>({
-  question:document.getElementById("question").value.trim(),
-  answer:document.getElementById("answer").value.trim(),
-  reference:document.getElementById("reference").value.trim()
-}));
-
-bindForm("newsForm","announcements",()=>({
-  title:document.getElementById("newsTitle").value.trim(),
-  message:document.getElementById("newsMessage").value.trim()
-}));
-
-async function checkSession(){
-  const {data}=await client.auth.getSession();
-  if(data.session){
-    const {data:isAdmin,error:roleError}=await client.rpc("is_admin");
-    if(roleError || isAdmin !== true){
-      await client.auth.signOut();
-      document.getElementById("message").textContent="This account does not have Ministry Admin access.";
-      return;
-    }
-    const ok=await loadAll();
-    if(ok){
-      document.getElementById("loginBox").style.display="none";
-      document.getElementById("app").style.display="block";
-    }
-  }
-}
-
-checkSession();
+$("backBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{if(current<questions.length-1){current++;renderQuestion();}else showResults();});
+$("storyBtn").addEventListener("click",()=>{$("story").classList.remove("hidden");$("story").scrollIntoView({behavior:"smooth"});});
+$("retryBtn").addEventListener("click",()=>{current=0;answers=Array(questions.length).fill(null);$("results").classList.add("hidden");$("story").classList.add("hidden");$("quiz").classList.remove("hidden");renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
+renderQuestion();
 </script>
 </body>
 </html>
