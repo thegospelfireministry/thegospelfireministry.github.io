@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071126">
+<title>The Gospel Fire Presents | Genesis 1 Bible Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Cinzel:wght@500;600;700;800&display=swap');
+:root{--gold:#f2c66d;--gold2:#ffe5a4;--ink:#071126;--panel:#101d38;--muted:#b7c3d8;--line:rgba(242,198,109,.25);--white:#fff9eb}
+*{box-sizing:border-box}html{min-height:100%;background:var(--ink)}body{margin:0;min-height:100vh;color:var(--white);font-family:'Noto Sans Telugu',sans-serif;background:radial-gradient(ellipse at 50% -15%,#304c7d 0,#142544 34%,#071126 75%);padding:0 0 env(safe-area-inset-bottom)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(1px 1px at 12% 20%,#fff 98%,transparent),radial-gradient(1px 1px at 82% 14%,#f6d99a 98%,transparent),radial-gradient(1px 1px at 72% 64%,#fff 98%,transparent),radial-gradient(1px 1px at 25% 76%,#fff 98%,transparent);background-size:190px 190px,230px 230px,170px 170px,260px 260px}
+.app{position:relative;width:min(100%,520px);min-height:100svh;margin:auto;padding:20px 17px 30px;display:flex;flex-direction:column}
+header{text-align:center;padding:7px 0 17px}.eyebrow{font:600 9px Cinzel,serif;letter-spacing:.28em;color:#e5c989}.brand{font:800 clamp(23px,7vw,31px) Cinzel,serif;letter-spacing:.075em;color:var(--gold2);text-shadow:0 0 22px #f2c66d66;margin:7px 0 3px}.present{font:600 10px Cinzel,serif;letter-spacing:.38em;color:#fff4d8}.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:13px 0 0}
+.cover{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:155px;padding:22px 18px;text-align:center;background:linear-gradient(180deg,rgba(7,17,38,.12),rgba(7,17,38,.92)),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1100&q=85') center 47%/cover;box-shadow:0 14px 36px #0006}
+.cover:after{content:"";position:absolute;inset:0;border:1px solid #f5d38a22;border-radius:22px;pointer-events:none}.cover small{font:600 9px Cinzel,serif;letter-spacing:.3em;color:#ffe3a1}.cover h1{font-size:clamp(22px,6vw,29px);line-height:1.5;margin:10px 0 2px;text-shadow:0 3px 12px #000}.cover p{margin:0;color:#e4d8bd;font-size:12px}
+.chapter{display:inline-flex;margin-top:12px;border:1px solid #f2c66d88;border-radius:30px;padding:6px 13px;color:var(--gold2);font-size:11px;background:#08152cbf}
+.progress-wrap{margin:20px 2px 15px}.progress-top{display:flex;justify-content:space-between;color:#c8d1e1;font-size:11px;margin-bottom:8px}.progress-top b{color:var(--gold2);font-weight:700}.track{height:5px;border-radius:9px;background:#ffffff18;overflow:hidden}.bar{height:100%;width:20%;border-radius:9px;background:linear-gradient(90deg,#b78337,#ffe4a0);transition:width .3s}
+.panel{flex:1;min-height:365px;border:1px solid var(--line);border-radius:23px;padding:22px 18px 19px;background:linear-gradient(155deg,rgba(25,43,75,.97),rgba(9,20,42,.98));box-shadow:0 18px 45px #0006;display:flex;flex-direction:column}
+.q-label{display:flex;align-items:center;justify-content:space-between;gap:8px}.pill{border:1px solid #e9c87966;color:#f4d995;border-radius:30px;padding:6px 10px;font-size:10px}.q-num{font:600 10px Cinzel,serif;letter-spacing:.13em;color:#9eacc4}
+.q-title{font-size:clamp(18px,5vw,22px);font-weight:700;line-height:1.8;margin:22px 0 8px;color:#fff9ec}.hint{font-size:11px;color:#b7c3d8;margin:0 0 17px;line-height:1.7}
+.choices{display:grid;gap:10px}.choice{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 13px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08;color:#fff5df;font:500 14px/1.65 'Noto Sans Telugu',sans-serif;cursor:pointer;transition:.18s;min-height:55px}.choice:active{transform:scale(.99)}.choice.selected{border-color:var(--gold);background:linear-gradient(90deg,#d7a84b24,#f2c66d0d);box-shadow:inset 0 0 0 1px #f2c66d33}.letter{width:29px;height:29px;flex:0 0 29px;border-radius:9px;border:1px solid #f2c66d66;color:var(--gold2);display:grid;place-items:center;font:700 11px Cinzel,serif}.choice.selected .letter{background:var(--gold);color:#14213b}
+.choice.truefalse{min-height:61px}.choice .mark{margin-left:auto;color:var(--gold);font-size:17px;opacity:0}.choice.selected .mark{opacity:1}
+.actions{display:flex;gap:10px;margin-top:auto;padding-top:22px}.btn{border:0;border-radius:13px;padding:14px 16px;font:700 13px 'Noto Sans Telugu',sans-serif;cursor:pointer}.back{background:#ffffff10;border:1px solid #ffffff20;color:#dce5f4;min-width:92px}.next{flex:1;color:#15213a;background:linear-gradient(100deg,#d6a64e,#ffe5a2);box-shadow:0 7px 20px #c18d3433}.next:disabled{opacity:.4;cursor:not-allowed}
+.note{text-align:center;color:#93a2bd;font-size:10px;line-height:1.7;margin:14px 4px 0}
+.result{display:none;border:1px solid var(--line);border-radius:22px;padding:22px 18px;background:linear-gradient(155deg,#1a2c4d,#0a1730);box-shadow:0 18px 45px #0006}.result.show{display:block}.result h2{text-align:center;color:var(--gold2);font-size:23px;margin:0 0 7px}.score{text-align:center;font:700 30px Cinzel,serif;color:var(--gold);margin:8px 0}.score-sub{text-align:center;font-size:12px;color:#c4cde0;margin-bottom:20px}.answer{border:1px solid #ffffff18;background:#ffffff07;border-radius:13px;padding:12px;margin:10px 0;font-size:12px;line-height:1.8}.answer b{color:var(--gold2)}.answer .correct{color:#9de0b0}.moral{margin-top:17px;padding:16px;border-radius:15px;background:#d5a84b12;border:1px solid #e9c87955}.moral h3{color:var(--gold2);font-size:16px;margin:0 0 8px}.moral p{font-size:13px;line-height:2;margin:0;color:#f2ead8}.verse{text-align:center;margin-top:15px;color:#f0d99e;font-size:12px;line-height:1.8}
+.restart{width:100%;margin-top:18px}.footer{text-align:center;margin:20px 0 0;color:#8190ac;font:9px Cinzel,serif;letter-spacing:.16em}
+@media(min-height:800px){.app{padding-top:25px}.cover{min-height:175px}.panel{min-height:400px}}
+</style></head>
+<body><main class="app">
+<header><div class="eyebrow">A JESUS-CENTRED MINISTRY</div><div class="brand">THE GOSPEL FIRE</div><div class="present">P R E S E N T S</div><div class="divider"></div></header>
+<section class="cover"><small>WORD OF GOD • KNOW THE SCRIPTURE</small><h1>ఆదికాండము 1</h1><p>సృష్టి రహస్యం</p><span class="chapter">✦ BIBLE QUIZ • CHALLENGE 01 ✦</span></section>
+<div class="progress-wrap" id="progressWrap"><div class="progress-top"><span>మీ ప్రగతి</span><b id="count">ప్రశ్న 1 / 5</b></div><div class="track"><div class="bar" id="bar"></div></div></div>
+<section class="panel" id="quizPanel">
+<div class="q-label"><span class="pill" id="kind">బహుళ ఎంపిక</span><span class="q-num" id="qnum">QUESTION 01</span></div>
+<h2 class="q-title" id="question"></h2><p class="hint" id="hint"></p>
+<div class="choices" id="choices"></div>
+<div class="actions"><button class="btn back" id="back" style="display:none">← వెనుకకు</button><button class="btn next" id="next" disabled>తదుపరి ప్రశ్న →</button></div>
+</section>
+<section class="result" id="result">
+<h2>మీ క్విజ్ ఫలితం</h2><div class="score" id="score">0 / 5</div><div class="score-sub" id="scoreSub">దేవుని వాక్యంలో ఎదుగుదాం!</div>
+<div id="answers"></div>
+<div class="moral"><h3>❤️ ఈ సృష్టి కథ నుండి మనం నేర్చుకోవాల్సిన పాఠం</h3><p>ఆదికాండము మొదటి అధ్యాయం మనకు ఒక గొప్ప సత్యాన్ని గుర్తుచేస్తుంది: ఈ విశ్వం యాదృచ్ఛికంగా ఏర్పడలేదు; దేవుని సృష్టి కార్యం ద్వారా ఉనికిలోకి వచ్చింది. దేవుడు చీకటిలో వెలుగును, అస్తవ్యస్త స్థితిలో క్రమాన్ని తీసుకొచ్చాడు. ఆయన మాటకు సృష్టి విధేయత చూపింది. మన జీవితాల్లో కూడా గందరగోళం, భయం లేదా చీకటి ఉన్నప్పుడు దేవుని వాక్యానికి స్థానం ఇవ్వాలి. ఆయన సృష్టికర్త; మన జీవితాలను నడిపించగలవాడు కూడా ఆయనే. కాబట్టి ఆయనను నమ్ముతూ, ఆయన మాటకు విధేయులమై జీవిద్దాం.</p></div>
+<div class="verse">“దేవుడు వెలుగుకమ్మని పలుకగా వెలుగు కలిగెను.”<br><b>ఆదికాండము 1:3</b></div>
+<button class="btn next restart" id="restart">మళ్లీ క్విజ్ ఆడండి ↻</button>
+</section>
+<div class="note" id="note">ప్రతి ప్రశ్నకు సమాధానం ఎంచుకుని “తదుపరి ప్రశ్న” నొక్కండి.<br>చివరలో మీ సమాధానాలు, వివరణలు కనిపిస్తాయి.</div>
+<div class="footer">GROW IN THE WORD • WALK IN FAITH • SHARE THE GOSPEL</div>
+</main>
+<script>
+const questions=[
+{type:'single',tag:'బహుళ ఎంపిక',q:'బైబిల్ ప్రకారం ఆకాశమును మరియు భూమిని ఎవరు సృష్టించారు?',hint:'ఆదికాండము 1:1లో మొదటి వాక్యాన్ని గుర్తుచేసుకోండి.',opts:['నోవహు','ఆదాము','దేవుడు','మోషే'],correct:[2],why:'ఆదికాండము 1:1 ప్రకారం ఆకాశమును భూమిని దేవుడే సృష్టించాడు.'},
+{type:'tf',tag:'సత్యం లేదా అసత్యం',q:'దేవుడు మొదటి దినమున వెలుగును సృష్టించాడు.',hint:'మొదటి దినమున దేవుడు పలికిన మాటను గుర్తుచేసుకోండి.',opts:['సత్యం','అసత్యం'],correct:[0],why:'ఆదికాండము 1:3–5లో దేవుడు వెలుగు కలుగునని పలికాడు; వెలుగు కలిగింది.'},
+{type:'single',tag:'బహుళ ఎంపిక',q:'దేవుడు పొడి నేలకు ఏ పేరు పెట్టాడు?',hint:'నీళ్లు ఒకచోటికి సమకూరినప్పుడు కనిపించిన పొడి నేల గురించి ఆలోచించండి.',opts:['సముద్రం','భూమి','ఏదేను','ఆకాశం'],correct:[1],why:'ఆదికాండము 1:10లో దేవుడు పొడి నేలకు “భూమి” అని పేరు పెట్టాడు.'},
+{type:'multi',tag:'సరైనవన్నీ ఎంచుకోండి',q:'ఆదికాండము 1 ప్రకారం ఐదవ దినమున దేవుడు సృష్టించినవి ఏవి? సరైనవన్నీ ఎంచుకోండి.',hint:'ఐదవ దినమున నీటిలోను ఆకాశములోను జీవం కదలడం ప్రారంభమైంది.',opts:['సముద్ర జీవులు','భూమి మీద పశువులు','ఆకాశ పక్షులు','సూర్య చంద్రులు'],correct:[0,2],why:'ఐదవ దినమున జలచర జీవులను, ఆకాశ పక్షులను దేవుడు సృష్టించాడు (ఆదికాండము 1:20–23). పశువులు ఆరవ దినమున; సూర్య చంద్రులు నాల్గవ దినమున సృష్టించబడ్డారు.'},
+{type:'tf',tag:'సత్యం లేదా అసత్యం',q:'దేవుడు మనుష్యులను ఐదవ దినమున సృష్టించాడు.',hint:'మనుష్యుల సృష్టికి ముందు ఏ దినమున భూమి జంతువులు సృష్టించబడ్డాయో గుర్తుచేసుకోండి.',opts:['సత్యం','అసత్యం'],correct:[1],why:'ఇది అసత్యం. ఆదికాండము 1:26–31 ప్రకారం దేవుడు మనుష్యులను ఆరవ దినమున సృష్టించాడు.'}
+];
+let index=0,answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[index];$('count').textContent=`ప్రశ్న ${index+1} / ${questions.length}`;$('bar').style.width=((index+1)/questions.length*100)+'%';$('qnum').textContent='QUESTION '+String(index+1).padStart(2,'0');$('kind').textContent=q.tag;$('question').textContent=q.q;$('hint').textContent=q.hint;
+ $('choices').innerHTML='';q.opts.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.className='choice'+(q.type==='tf'?' truefalse':'');const selected=(answers[index]||[]).includes(i);if(selected)b.classList.add('selected');const letter=q.type==='tf'?'':String.fromCharCode(65+i);b.innerHTML=`<span class="letter">${letter||'✦'}</span><span>${label}</span><span class="mark">✓</span>`;b.setAttribute('aria-pressed',selected?'true':'false');b.onclick=()=>choose(i);$('choices').appendChild(b)});
+ $('back').style.display=index?'block':'none';$('next').textContent=index===questions.length-1?'ఫలితాలు చూడండి ✦':'తదుపరి ప్రశ్న →';$('next').disabled=!answers[index]||answers[index].length===0;
+}
+function choose(i){const q=questions[index];if(q.type==='multi'){let a=answers[index]||[];answers[index]=a.includes(i)?a.filter(x=>x!==i):[...a,i]}else answers[index]=[i];render()}
+$('next').onclick=()=>{if(!answers[index])return;if(index<questions.length-1){index++;render()}else showResult()};
+$('back').onclick=()=>{if(index>0){index--;render()}};
+function showResult(){let score=0;questions.forEach((q,i)=>{const a=(answers[i]||[]).slice().sort(),c=q.correct.slice().sort();if(a.length===c.length&&a.every((v,j)=>v===c[j]))score++});
+ $('quizPanel').style.display='none';$('progressWrap').style.display='none';$('note').style.display='none';$('result').classList.add('show');$('score').textContent=score+' / '+questions.length;$('scoreSub').textContent=score===5?'అద్భుతం! మీరు అన్ని ప్రశ్నలకు సరైన సమాధానాలు ఇచ్చారు.':score>=3?'చాలా బాగుంది! వాక్యాన్ని ఇంకా లోతుగా చదువుతూ ముందుకు సాగండి.':'మంచి ప్రయత్నం! సమాధానాల వివరణలతో ఆదికాండము 1వ అధ్యాయాన్ని మళ్లీ చదవండి.';
+ $('answers').innerHTML='';questions.forEach((q,i)=>{const chosen=(answers[i]||[]).slice().sort(),correct=q.correct.slice().sort(),ok=chosen.length===correct.length&&chosen.every((v,j)=>v===correct[j]);const d=document.createElement('div');d.className='answer';d.innerHTML=`<b>${i+1}. ${q.q}</b><br><span class="${ok?'correct':''}">${ok?'✓ సరైన సమాధానం':'సరైన సమాధానం: '+q.correct.map(n=>q.opts[n]).join(', ')}</span><br><span style="color:#d5deec">${q.why}</span>`;$('answers').appendChild(d)})}
+$('restart').onclick=()=>{index=0;answers=Array(questions.length).fill(null);$('result').classList.remove('show');$('quizPanel').style.display='flex';$('progressWrap').style.display='block';$('note').style.display='block';render();window.scrollTo({top:0,behavior:'smooth'})};
+render();
+</script></body></html>
